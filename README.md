@@ -1,41 +1,105 @@
+<div align="center">
+
 # harness
 
-An engineering harness for coding agents: skills, review agents and hooks. Independent checks, evidence over claims, and a human decides.
+**The model brings the knowledge. The harness brings the discipline.**
 
-| Skill | Use |
-|---|---|
-| `/harness:verify` | Contract first, checks by risk, independent review and QA, bounded repairs, a verdict |
-| `/harness:council` | Three independent perspectives on a decision, with dissent and a test that settles it |
-| `/harness:design-guardrails` | Deep-module checks when an interface is designed or reviewed |
-| `/harness:retro` | Compares what verification caught with what people found, and proposes changes |
+A small set of engineering practices for coding agents.
 
-Agents: `code-reviewer`, `browser-qa` (needs a Playwright MCP server named `playwright` for UI work), `council-member`.
+![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square) ![Built for frontier models](https://img.shields.io/badge/built_for-frontier_models-1f2937?style=flat-square)
 
-## Install
+[Quick start](#quick-start) · [Skills](#skills) · [How it works](#how-it-works) · [Principles](#principles) · [Changing a rule](#changing-a-rule)
+
+</div>
+
+---
+
+Coding agents are good at writing code and too quick to call it done. `harness` makes them agree on what "done" means first, lets someone else check it, and learns from what still got through.
+
+## Quick start
 
 ```sh
 claude plugin marketplace add hotsuliakk/harness
 claude plugin install harness@hotsuliakk
 ```
 
-Remove other copies of these skills and agents from a project first, or two versions compete.
+Then ask for something real:
 
-**Codex:** copy `skills/*` to `.agents/skills/` and `codex/agents/*` to `.codex/agents/` of a project. Hooks do not run there, and `${CLAUDE_PLUGIN_ROOT}` in `verify` must be replaced with the path of this repository.
+```text
+/harness:verify add rate limiting to the login endpoint
+```
 
-## Hooks
+## Skills
 
-- **Push gate, off by default.** `git config harness.requireVerification true` turns it on for one repository. Then `git push` and `gh pr create` need a verification record for HEAD. Records are in the git folder, so they are never committed.
-- **Read-only reviewer.** `code-reviewer` may not run git commands that write, `git log`, `gh`, `rm`, `mv`, in-place edits or package installs.
+| Skill | What it does |
+|---|---|
+| [`verify`](skills/verify/SKILL.md) | Contract first, checks by risk, independent review and QA, a verdict with evidence |
+| [`council`](skills/council/SKILL.md) | Three independent views on a hard decision, and the cheapest test that settles it |
+| [`design-guardrails`](skills/design-guardrails/SKILL.md) | Deep modules, small interfaces, nothing the contract doesn't need |
+| [`retro`](skills/retro/SKILL.md) | Finds what verification missed and proposes a better rule |
 
-Both stop mistakes, not a determined agent: a script can still write a file. That is why `verify` also compares the worktree before and after a review.
+## How it works
+
+```mermaid
+flowchart LR
+    A[Contract] --> B[Build]
+    B --> C[Review]
+    B --> D[QA]
+    C --> E{Verdict}
+    D --> E
+    E -- repair --> B
+    E --> F([Human decides])
+    F -. retro .-> A
+```
+
+The reviewer sees the code but not the author's reasoning. QA sees the running product but not the code. Neither can repair what it finds.
+
+<details>
+<summary><b>Hooks</b></summary>
+<br>
+
+**Push gate**, off by default. When it is on, `git push` and `gh pr create` need a verification record for the current commit.
+
+```sh
+git config harness.requireVerification true
+```
+
+**Read-only reviewer.** The review agent can't use git commands that write, `git log`, `gh`, `rm`, `mv`, in-place edits or package installs.
+
+Both stop mistakes, not a determined agent.
+
+</details>
+
+<details>
+<summary><b>Requirements and other tools</b></summary>
+<br>
+
+- Python 3.9 or later for the hooks.
+- A Playwright MCP server named `playwright` for QA in a browser.
+- Remove other copies of these skills and agents from a project, or two versions compete.
+- **Codex:** copy `skills/*` to `.agents/skills/` and `codex/agents/*` to `.codex/agents/`. Hooks don't run there, and `${CLAUDE_PLUGIN_ROOT}` in `verify` must be replaced with the path of this repository.
+
+</details>
+
+## Principles
+
+1. **Practices, not facts.** No frameworks, versions or project details. What a capable model already knows is not written down.
+2. **Evidence over claims.** "Done" is a claim. A command, its output and a commit are evidence.
+3. **Independent eyes.** Whoever checks the work doesn't see the author's reasoning.
+4. **Effort follows risk.** A typo and a migration don't get the same process.
+5. **Every rule earns its place.** It comes from a real failure, and goes when it stops helping.
+6. **Enforce what must not be forgotten.** If a script can check it, the prompt doesn't have to.
+7. **A human decides.** Agents propose, verify and report. People accept risk, merge and change the rules.
+
+> [!NOTE]
+> **Built for frontier models.** The skills are short because they rely on the model's judgment. Smaller models may handle narrow roles, but that is not measured yet.
 
 ## Changing a rule
 
-A rule must be true for an unrelated project in another language, and rest on two independent cases or one serious one. Agents propose; a person approves. Prefer rewording or removing a rule to adding one. Project rules belong in that project.
+A rule must hold for an unrelated project in another language, and rest on two independent cases or one serious one. No skill grows past 700 words: to add a rule, shorten or remove another.
 
 ```sh
-git config core.hooksPath .githooks          # scan each commit for private text
-$EDITOR ~/.config/harness/private-terms.txt   # your own terms, one per line, never in this repository
+git config core.hooksPath .githooks          # scan every commit for private text
+$EDITOR ~/.config/harness/private-terms.txt  # your own terms, never in this repository
 python3 tests/test_scripts.py
-claude plugin validate .
 ```

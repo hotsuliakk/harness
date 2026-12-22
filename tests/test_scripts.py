@@ -117,5 +117,13 @@ class Scan(Repo):
         self.assertEqual(self.scan("clean", terms=""), 2)
 
 
+class Skills(unittest.TestCase):
+    def test_stay_short(self):
+        for name in os.listdir(os.path.join(ROOT, "skills")):
+            with open(os.path.join(ROOT, "skills", name, "SKILL.md"), encoding="utf-8") as f:
+                body = f.read().split("---", 2)[2]
+            self.assertLessEqual(len(body.split()), 700, name)
+
+
 if __name__ == "__main__":
     unittest.main()
