@@ -1,0 +1,13 @@
+{
+  "description": "Hold unverified pushes in repositories that ask for it, and keep the code reviewer read-only.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\"", "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}

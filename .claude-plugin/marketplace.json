@@ -1,0 +1,8 @@
+{
+  "name": "hotsuliakk",
+  "description": "Engineering skills for coding agents.",
+  "owner": { "name": "hotsuliakk" },
+  "plugins": [
+    { "name": "skills", "source": "./", "description": "Independent verification, councils, design guardrails and retrospectives." }
+  ]
+}
