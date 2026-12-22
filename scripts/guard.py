@@ -2,7 +2,7 @@
 """PreToolUse hook for Bash. A guardrail against forgetting, not a security boundary.
 
 1. The code-reviewer agent may not change the repository or read the author's reasoning.
-2. In a repository with `git config skills.requireVerification true`, a push or a new pull
+2. In a repository with `git config harness.requireVerification true`, a push or a new pull
    request needs a verification record for HEAD (scripts/record_verification.py).
 """
 import json
@@ -50,7 +50,7 @@ def push_folder(command, cwd):
 
 def push_problem(command, cwd):
     folder = push_folder(command, cwd)
-    if not folder or git(folder, "config", "--bool", "skills.requireVerification") != "true":
+    if not folder or git(folder, "config", "--bool", "harness.requireVerification") != "true":
         return None
     head = git(folder, "rev-parse", "HEAD")
     common = os.path.join(folder, git(folder, "rev-parse", "--git-common-dir") or ".git")

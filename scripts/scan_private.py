@@ -2,14 +2,14 @@
 """Fail when a file holds something private. Usage: scan_private.py [--staged | FILE...]
 
 Built-in patterns catch emails, home paths, keys and ticket ids. Your own terms (employers,
-products, people) go in ~/.config/skills/private-terms.txt, one per line, never in this repository.
+products, people) go in ~/.config/harness/private-terms.txt, one per line, never in this repository.
 """
 import os
 import re
 import subprocess
 import sys
 
-TERMS = os.path.expanduser(os.environ.get("SKILLS_PRIVATE_TERMS", "~/.config/skills/private-terms.txt"))
+TERMS = os.path.expanduser(os.environ.get("HARNESS_PRIVATE_TERMS", "~/.config/harness/private-terms.txt"))
 PATTERNS = {
     "email": r"[\w.+-]+@(?!users\.noreply\.github\.com|example\.)[\w-]+\.[a-z]{2,}",
     "home path": r"/(?:Users|home)/(?!you\b|<)[\w.-]+",

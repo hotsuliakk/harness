@@ -3,6 +3,6 @@
   "description": "Engineering skills for coding agents.",
   "owner": { "name": "hotsuliakk" },
   "plugins": [
-    { "name": "skills", "source": "./", "description": "Independent verification, councils, design guardrails and retrospectives." }
+    { "name": "harness", "source": "./", "description": "Independent verification, councils, design guardrails and retrospectives." }
   ]
 }

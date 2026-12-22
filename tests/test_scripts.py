@@ -49,7 +49,7 @@ class PushGate(Repo):
         self.assertFalse(self.denied("git push"))
 
     def test_needs_a_record_for_this_commit(self):
-        self.git("config", "skills.requireVerification", "true")
+        self.git("config", "harness.requireVerification", "true")
         for command in ("git push", "git add f && git push -u origin x", "gh pr create --fill", "git -c a=b push"):
             self.assertTrue(self.denied(command), command)
         self.assertEqual(run("record_verification.py", "PASS", "L1", "ok", cwd=self.repo).returncode, 0)
@@ -58,13 +58,13 @@ class PushGate(Repo):
         self.assertTrue(self.denied("git push"))
 
     def test_verdicts(self):
-        self.git("config", "skills.requireVerification", "true")
+        self.git("config", "harness.requireVerification", "true")
         for verdict, held in (("FAIL", True), ("BLOCKED", True), ("NEEDS_HUMAN", False), ("ACCEPTED", False), ("SKIPPED", False)):
             run("record_verification.py", verdict, "L2", "why", cwd=self.repo)
             self.assertEqual(self.denied("git push"), held, verdict)
 
     def test_finds_the_folder_and_shares_records_with_worktrees(self):
-        self.git("config", "skills.requireVerification", "true")
+        self.git("config", "harness.requireVerification", "true")
         self.assertTrue(self.denied(f"cd '{self.repo}' && git push", cwd=self.top))
         self.assertTrue(self.denied(f'git -C "{self.repo}" push', cwd=self.top))
         run("record_verification.py", "PASS", "L1", "ok", cwd=self.repo)
@@ -73,7 +73,7 @@ class PushGate(Repo):
         self.assertFalse(self.denied("git push", cwd=tree))
 
     def test_ignores_other_commands(self):
-        self.git("config", "skills.requireVerification", "true")
+        self.git("config", "harness.requireVerification", "true")
         for command in ("git status", "git commit -m 'then git push'", "echo git push", "git stash push"):
             self.assertFalse(self.denied(command), command)
 
@@ -85,7 +85,7 @@ class PushGate(Repo):
 
 class Reviewer(Repo):
     def test_is_read_only(self):
-        for agent in ("code-reviewer", "skills:code-reviewer"):
+        for agent in ("code-reviewer", "harness:code-reviewer"):
             for command in ("git commit -m x", "cd a && git checkout .", "git -C /x stash", "git log -3", "rm -rf x",
                             "sed -i '' s/a/b/ f", "gh pr view 1", "npm install x"):
                 self.assertTrue(self.denied(command, agent), command)
@@ -104,7 +104,7 @@ class Scan(Repo):
             with open(name, "w") as f:
                 f.write(content)
         self.git("add", "note.md")
-        return run("scan_private.py", "--staged", cwd=self.repo, env={"SKILLS_PRIVATE_TERMS": words}).returncode
+        return run("scan_private.py", "--staged", cwd=self.repo, env={"HARNESS_PRIVATE_TERMS": words}).returncode
 
     def test_finds_private_text(self):
         for text in ("for acme corp", "mail a.b@" + "corp.io", "see /Users/" + "someone/x", "fix ABC-" + "123", "ghp_" + "a" * 20):
