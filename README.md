@@ -26,14 +26,15 @@ claude plugin install harness@hotsuliakk
 Then ask for something real:
 
 ```text
-/harness:verify add rate limiting to the login endpoint
+/harness:implement add rate limiting to the login endpoint
 ```
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| [`verify`](skills/verify/SKILL.md) | Contract first, checks by risk, independent review and QA, a verdict with evidence |
+| [`implement`](skills/implement/SKILL.md) | **Start here.** Settles open decisions before the code, then builds and verifies |
+| [`verify`](skills/verify/SKILL.md) | Checks by risk, independent review and QA, a verdict with evidence. Also for work that already exists |
 | [`council`](skills/council/SKILL.md) | Three independent views on a hard decision, and the cheapest test that settles it |
 | [`design-guardrails`](skills/design-guardrails/SKILL.md) | Deep modules, small interfaces, nothing the contract doesn't need |
 | [`retro`](skills/retro/SKILL.md) | Finds what verification missed and proposes a better rule |
@@ -42,7 +43,8 @@ Then ask for something real:
 
 ```mermaid
 flowchart LR
-    A[Contract] --> B[Build]
+    A[Contract] --> G([Human approves])
+    G --> B[Build]
     B --> C[Review]
     B --> D[QA]
     C --> E{Verdict}
@@ -52,7 +54,7 @@ flowchart LR
     F -. retro .-> A
 ```
 
-The reviewer sees the code but not the author's reasoning. QA sees the running product but not the code. Neither can repair what it finds.
+Small, clear changes skip the approval and the reviews. The reviewer sees the code but not the author's reasoning. QA sees the running product but not the code. Neither can repair what it finds.
 
 <details>
 <summary><b>Hooks</b></summary>
