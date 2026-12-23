@@ -23,20 +23,48 @@ claude plugin marketplace add hotsuliakk/harness
 claude plugin install harness@hotsuliakk
 ```
 
-**1. Ask first.** Put this in your `CLAUDE.md`, or at the end of a request:
+**1. Agree.** Put this in your `CLAUDE.md`:
 
 ```text
-Before you change any code, ask me about every decision that is still open,
-with your recommended answer. If nothing is open, just build it.
+Before you change any code, ask me about open decisions that change what users get,
+what happens to their data, or what is hard to undo, with your recommended answer.
+Decide the rest yourself and tell me. If nothing is open, just build it.
+
+When a change adds or alters an interface between modules, apply the
+design-guardrails skill before you write it.
 ```
 
 **2. Build.** The model works its own way.
 
-**3. Verify.** Your answers are the contract:
+**3. Verify** against what you agreed: a ticket, a spec, or this conversation.
 
 ```text
 /harness:verify
+/harness:verify https://github.com/you/app/issues/42
 ```
+
+<details>
+<summary><b>What a good contract looks like</b></summary>
+<br>
+
+Expected behavior in plain words, so it fits in any ticket. The verifier decides how to check it. No format is required; this one works well:
+
+```markdown
+**Why**
+Desk staff need to see what a household already received.
+
+**Done when**
+- Staff can see all handouts of one household, newest first.
+- An unknown household gives a clear error, not an empty list.
+
+**Must stay true**
+- Looking at the history never changes any data.
+
+**Decided**
+- Returned handouts are not shown.
+```
+
+</details>
 
 ## Skills
 
