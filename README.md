@@ -6,7 +6,7 @@
 
 A small set of engineering practices for coding agents.
 
-![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square) ![Built for frontier models](https://img.shields.io/badge/built_for-frontier_models-1f2937?style=flat-square)
+![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square) ![Built for capable models](https://img.shields.io/badge/built_for-capable_models-1f2937?style=flat-square)
 
 [Quick start](#quick-start) · [Skills](#skills) · [How it works](#how-it-works) · [Principles](#principles) · [Changing a rule](#changing-a-rule)
 
@@ -14,7 +14,7 @@ A small set of engineering practices for coding agents.
 
 ---
 
-Coding agents are good at writing code and too quick to call it done. `harness` makes them agree on what "done" means first, lets someone else check it, and learns from what still got through.
+Coding agents are good at writing code and too quick to call it done. `harness` settles open decisions first, lets someone else check the result, and learns from what still got through.
 
 ## Quick start
 
@@ -23,17 +23,25 @@ claude plugin marketplace add hotsuliakk/harness
 claude plugin install harness@hotsuliakk
 ```
 
-Then ask for something real:
+**1. Ask first.** Put this in your `CLAUDE.md`, or at the end of a request:
 
 ```text
-/harness:implement add rate limiting to the login endpoint
+Before you change any code, ask me about every decision that is still open,
+with your recommended answer. If nothing is open, just build it.
+```
+
+**2. Build.** The model works its own way.
+
+**3. Verify.** Your answers are the contract:
+
+```text
+/harness:verify
 ```
 
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| [`implement`](skills/implement/SKILL.md) | **Start here.** Settles open decisions before the code, then builds and verifies |
 | [`verify`](skills/verify/SKILL.md) | Checks by risk, independent review and QA, a verdict with evidence. Also for work that already exists |
 | [`council`](skills/council/SKILL.md) | Three independent views on a hard decision, and the cheapest test that settles it |
 | [`design-guardrails`](skills/design-guardrails/SKILL.md) | Deep modules, small interfaces, nothing the contract doesn't need |
@@ -43,8 +51,7 @@ Then ask for something real:
 
 ```mermaid
 flowchart LR
-    A[Contract] --> G([Human approves])
-    G --> B[Build]
+    A([Human answers]) --> B[Build]
     B --> C[Review]
     B --> D[QA]
     C --> E{Verdict}
@@ -54,7 +61,7 @@ flowchart LR
     F -. retro .-> A
 ```
 
-Small, clear changes skip the approval and the reviews. The reviewer sees the code but not the author's reasoning. QA sees the running product but not the code. Neither can repair what it finds.
+Small changes skip the reviews. The reviewer sees the code but not the author's reasoning. QA sees the running product but not the code. Neither can repair what it finds.
 
 <details>
 <summary><b>Hooks</b></summary>
@@ -94,7 +101,7 @@ Both stop mistakes, not a determined agent.
 7. **A human decides.** Agents propose, verify and report. People accept risk, merge and change the rules.
 
 > [!NOTE]
-> **Built for frontier models.** The skills are short because they rely on the model's judgment. Smaller models may handle narrow roles, but that is not measured yet.
+> **Capable models only.** The skills are short because they rely on the model's judgment. They were tried on Sonnet. In one small review test, Haiku found 7 of 8 planted defects.
 
 ## Changing a rule
 

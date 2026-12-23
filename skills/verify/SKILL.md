@@ -5,9 +5,9 @@ description: Independently verify a change or existing behavior against a contra
 
 # Verify
 
-Act as coordinator in the main session. Follow project rules. Repair only when the user asked for the change or for repairs. To build something, use the implement skill. Never publish, merge or deploy.
+Act as coordinator in the main session. Follow project rules. Repair only when the user asked for the change or for repairs. Never publish, merge or deploy.
 
-1. **Contract.** Take the contract written before the code. If there is none, write it from original intent, show it with the risk level and mark its criteria retrospective. Include observable acceptance checks, one relevant failure case, invariants and an independent oracle for each. Resolve consequential ambiguity with the user. Never change expectations to fit output.
+1. **Contract.** Take what was agreed before the code: the request, the user's answers, an approved plan or a spec. If nothing was agreed, write the contract from original intent and mark its criteria retrospective. Show it with the risk level. Include observable acceptance checks, one relevant failure case, invariants and an independent oracle for each. Resolve consequential ambiguity with the user. Never change expectations to fit output.
 2. **Risk.** Choose by impact and apply stricter repo rules. A level the user chose stands; name what a lower one leaves out.
    - L0 cosmetic/docs: inspect result and diff, run applicable quick checks.
    - L1 local logic: add focused behavior tests and relevant build/lint checks.
