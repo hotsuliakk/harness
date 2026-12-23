@@ -5,10 +5,10 @@ description: Independently verify a change or existing behavior against a contra
 
 # Verify
 
-Act as coordinator in the main session. Follow project rules. Repair only when the user asked for the change or for repairs. Never publish, merge or deploy.
+Coordinate in the main session. Follow project rules. Repair only when the user asked for the change or for repairs. Never publish, merge or deploy.
 
-1. **Contract.** Take what was agreed before the code: the request, the user's answers, an approved plan or a spec. If nothing was agreed, write the contract from original intent and mark its criteria retrospective. Show it with the risk level. Include observable acceptance checks, one relevant failure case, invariants and an independent oracle for each. Resolve consequential ambiguity with the user. Never change expectations to fit output.
-2. **Risk.** Choose by impact and apply stricter repo rules. A level the user chose stands; name what a lower one leaves out.
+1. **Contract.** Take what was agreed before the code, wherever it is: a ticket, a spec, an approved plan, or the request with the user's answers. If nothing was agreed, write down the expected behavior from the original intent and mark it retrospective. Choose yourself how to check each expectation, and add the failure cases it implies. Report any that cannot be judged, and ask when sources disagree. Never change an expectation to fit the output.
+2. **Risk.** Choose by impact, apply stricter repo rules, and state the level before you start. A level the user chose stands; name what a lower one leaves out.
    - L0 cosmetic/docs: inspect result and diff, run applicable quick checks.
    - L1 local logic: add focused behavior tests and relevant build/lint checks.
    - L2 feature/integration: add relevant regression suite and both independent reviews below.
@@ -24,8 +24,8 @@ Act as coordinator in the main session. Follow project rules. Repair only when t
    - After the last round, run one full pass on the final commit. Without repairs the first full pass is the final one.
    - At L3, or when a repair changes a migration, permission, concurrency rule or public interface, every round is a full pass.
 7. **Report.** Give concise evidence: level, mode, commit, expected vs observed per criterion with artifact paths, check results, all findings by severity, environment differences, mechanisms the contract does not require that were kept and why, untested risks, repair count, and whether CI ran on this commit. List every later commit as unverified, with the checks that were run on it. Redact sensitive data. Never invent a result.
-   - FAIL: a reproduced defect is open. The user may accept it by name; report it then as an accepted defect, not as passed.
+   - FAIL: a reproduced defect breaks something agreed, a case it implies, or existing behavior. The user may accept it by name; report it as accepted, not passed. List lesser defects without failing.
    - BLOCKED: a required tool, subagent, check, oracle or evidence is missing. List gaps even on FAIL.
-   - NEEDS_HUMAN: an otherwise passing L3, or unresolved judgment.
+   - NEEDS_HUMAN: an otherwise passing L3, expectations that conflict, or unresolved judgment.
    - PASS: all required checks have actually passed.
 8. **Record.** On a committed change run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/record_verification.py" VERDICT LEVEL NOTE` in its worktree. Use ACCEPTED or SKIPPED only when the user said so, with their reason in NOTE.
