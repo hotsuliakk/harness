@@ -6,7 +6,7 @@
 
 A small set of engineering practices for coding agents.
 
-![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square) ![Built for capable models](https://img.shields.io/badge/built_for-capable_models-1f2937?style=flat-square) ![Every skill under 700 words](https://img.shields.io/badge/every_skill-%E2%89%A4_700_words-1f2937?style=flat-square) ![A human decides](https://img.shields.io/badge/a_human-decides-1f2937?style=flat-square)
+![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square) ![Built for capable models](https://img.shields.io/badge/built_for-capable_models-1f2937?style=flat-square) [![MIT license](https://img.shields.io/badge/license-MIT-1f2937?style=flat-square)](LICENSE)
 
 [Quick start](#quick-start) · [Skills](#skills) · [How it works](#how-it-works) · [Principles](#principles) · [Experimental](#experimental) · [Changing a rule](#changing-a-rule)
 
