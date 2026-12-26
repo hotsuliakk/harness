@@ -133,7 +133,7 @@ Both stop mistakes, not a determined agent.
 
 ## Experimental
 
-A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. `retro` decides whether it moves to `skills/` or goes.
+A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin needs `harness` installed: `factory` uses its `verify` and `design-guardrails`.
 
 ```sh
 claude plugin install harness-experimental@hotsuliakk

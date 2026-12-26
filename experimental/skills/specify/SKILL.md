@@ -18,7 +18,7 @@ Draft a contract. The user decides what goes in it. Change no product code.
    - **Not included**.
 
    Say what, not how: no design, files or libraries, unless the user decided them. Someone who sees only the running product must be able to check every line of Done when.
-5. **Check it.** Read it as a builder who never saw this conversation. Whatever that builder would have to guess, settle or ask.
-6. **Approve.** Show the contract and wait. After approval, store it where the user says; propose the project's tracker. Return its location. Any later change to it goes through the user.
+5. **Check it.** Read it as a builder who never saw this conversation. Whatever that builder would have to guess, settle or ask. Look for a way to meet every written line and still miss what the user meant; close it.
+6. **Approve.** Show the contract and wait. After approval, store it where the user says; propose the project's tracker. Store the original request with it, word for word: those who verify the work need both. Return its location. Any later change to it goes through the user.
 
 If the contract does not fit on one screen, propose a split into contracts that each deliver something usable, and specify the first.
