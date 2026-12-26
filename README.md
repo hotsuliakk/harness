@@ -6,15 +6,13 @@
 
 A small set of engineering practices for coding agents.
 
-![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square) ![Built for capable models](https://img.shields.io/badge/built_for-capable_models-1f2937?style=flat-square)
-
 [Quick start](#quick-start) · [Skills](#skills) · [How it works](#how-it-works) · [Principles](#principles) · [Experimental](#experimental) · [Changing a rule](#changing-a-rule)
 
 </div>
 
 ---
 
-Coding agents are good at writing code and too quick to call it done. `harness` settles open decisions first, lets someone else check the result, and learns from what still got through.
+Coding agents write code well. Like any author, they are poor judges of their own work. `harness` settles open decisions first, lets someone else check the result, and learns from what still got through.
 
 ## Quick start
 
@@ -77,18 +75,6 @@ Desk staff need to see what a household already received.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A([Human answers]) --> B[Build]
-    B --> C[Review]
-    B --> D[QA]
-    C --> E{Verdict}
-    D --> E
-    E -- repair --> B
-    E --> F([Human decides])
-    F -. retro .-> A
-```
-
 Small changes skip the reviews. The reviewer sees the code but not the author's reasoning. QA sees the running product but not the code. Neither can repair what it finds.
 
 <details>
@@ -129,7 +115,7 @@ Both stop mistakes, not a determined agent.
 7. **A human decides.** Agents propose, verify and report. People accept risk, merge and change the rules.
 
 > [!NOTE]
-> **Capable models only.** The skills are short because they rely on the model's judgment. They were tried on Sonnet. In one small review test, Haiku found 7 of 8 planted defects.
+> **Capable models only.** The skills are short because they rely on the model's judgment.
 
 ## Experimental
 
