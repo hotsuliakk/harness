@@ -3,6 +3,7 @@
   "description": "Engineering skills for coding agents.",
   "owner": { "name": "hotsuliakk" },
   "plugins": [
-    { "name": "harness", "source": "./", "description": "Independent verification, councils, design guardrails and retrospectives." }
+    { "name": "harness", "source": "./", "description": "Independent verification, councils, design guardrails and retrospectives." },
+    { "name": "harness-experimental", "source": "./experimental", "description": "Skills under trial: specify and factory. They may change or disappear." }
   ]
 }

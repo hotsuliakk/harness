@@ -8,7 +8,7 @@ A small set of engineering practices for coding agents.
 
 ![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?style=flat-square) ![Built for capable models](https://img.shields.io/badge/built_for-capable_models-1f2937?style=flat-square)
 
-[Quick start](#quick-start) · [Skills](#skills) · [How it works](#how-it-works) · [Principles](#principles) · [Changing a rule](#changing-a-rule)
+[Quick start](#quick-start) · [Skills](#skills) · [How it works](#how-it-works) · [Principles](#principles) · [Experimental](#experimental) · [Changing a rule](#changing-a-rule)
 
 </div>
 
@@ -130,6 +130,19 @@ Both stop mistakes, not a determined agent.
 
 > [!NOTE]
 > **Capable models only.** The skills are short because they rely on the model's judgment. They were tried on Sonnet. In one small review test, Haiku found 7 of 8 planted defects.
+
+## Experimental
+
+A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin depends on `harness` and installs it too: `factory` uses its `verify` and `design-guardrails`.
+
+```sh
+claude plugin install harness-experimental@hotsuliakk
+```
+
+| Skill | What it tries |
+|---|---|
+| [`specify`](experimental/skills/specify/SKILL.md) | A vague request becomes a one-screen contract that you approve |
+| [`factory`](experimental/skills/factory/SKILL.md) | A contract is delivered by parallel workers, integrated in one place, then verified |
 
 ## Changing a rule
 
