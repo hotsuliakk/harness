@@ -1,11 +1,11 @@
 ---
 name: council
-description: Convene independent perspectives for decisions, research, creative critique or strategy when the user requests a council. Read-only analysis with dissent, evidence and a next experiment.
+description: Convene independent perspectives for decisions, research, creative critique or strategy when the user requests a council or a running skill calls for one. Read-only analysis with dissent, evidence and a next experiment.
 ---
 
 # Council
 
-Chair in the main session. Run only on explicit request. Treat the text following the command as the question. Optional leading modes are standard (default), deep, research and deep research. If the question is absent, use the clear pending decision or ask for it. Honor user scope and language. No edits, implementation, installations or external actions except permitted public research.
+Chair in the main session. Run only when the user asks or a skill the user started calls for it. Treat the text following the command as the question. Optional leading modes are standard (default), deep, research and deep research. If the question is absent, use the clear pending decision or ask for it. Honor user scope and language. No edits, implementation, installations or external actions except permitted public research.
 
 ## Frame
 
