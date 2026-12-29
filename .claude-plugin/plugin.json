@@ -1,6 +1,6 @@
 {
   "name": "harness",
-  "description": "Engineering skills for coding agents: independent verification, councils, design guardrails and retrospectives. A human decides.",
+  "description": "Engineering skills for coding agents: contracts, delegated delivery, independent verification, councils, design guardrails and retrospectives. A human decides.",
   "author": { "name": "hotsuliakk" },
   "license": "MIT"
 }
