@@ -132,6 +132,7 @@ claude plugin install harness-experimental@hotsuliakk
 | Skill | What it tries |
 |---|---|
 | [`pr-review`](experimental/skills/pr-review/SKILL.md) | An adversarial review that trusts no claim of the author and says whether a pull request can be merged |
+| [`demo`](experimental/skills/demo/SKILL.md) | A short captioned video of a finished feature, for the people who accept it. Needs Node, Playwright and `ffmpeg` |
 
 ## Changing a rule
 
