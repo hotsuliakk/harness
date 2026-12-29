@@ -132,6 +132,7 @@ claude plugin install harness-experimental@hotsuliakk
 | [`specify`](experimental/skills/specify/SKILL.md) | A vague request becomes a one-screen contract that you approve |
 | [`factory`](experimental/skills/factory/SKILL.md) | A contract is delivered by parallel workers, integrated in one place, then verified |
 | [`pr-review`](experimental/skills/pr-review/SKILL.md) | An adversarial review that trusts no claim of the author and says whether a pull request can be merged |
+| [`demo`](experimental/skills/demo/SKILL.md) | A short captioned video of a finished feature, for the people who accept it. Needs Node, Playwright and `ffmpeg` |
 
 ## Changing a rule
 
