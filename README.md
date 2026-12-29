@@ -70,6 +70,8 @@ Desk staff need to see what a household already received.
 
 | Skill | What it does |
 |---|---|
+| [`specify`](skills/specify/SKILL.md) | A vague request becomes a one-screen contract that you approve |
+| [`factory`](skills/factory/SKILL.md) | A contract is delivered by parallel workers, integrated in one place, then verified |
 | [`verify`](skills/verify/SKILL.md) | Checks by risk, independent review and QA, a verdict with evidence. Also for work that already exists |
 | [`council`](skills/council/SKILL.md) | Three independent views on a hard decision, and the cheapest test that settles it |
 | [`design-guardrails`](skills/design-guardrails/SKILL.md) | Deep modules, small interfaces, nothing the contract doesn't need |
@@ -121,7 +123,7 @@ Both stop mistakes, not a determined agent.
 
 ## Experimental
 
-A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin depends on `harness` and installs it too: `factory` uses its `verify` and `design-guardrails`, `pr-review` uses `design-guardrails`.
+A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin depends on `harness` and installs it too: `pr-review` uses its `design-guardrails`.
 
 ```sh
 claude plugin install harness-experimental@hotsuliakk
@@ -129,8 +131,6 @@ claude plugin install harness-experimental@hotsuliakk
 
 | Skill | What it tries |
 |---|---|
-| [`specify`](experimental/skills/specify/SKILL.md) | A vague request becomes a one-screen contract that you approve |
-| [`factory`](experimental/skills/factory/SKILL.md) | A contract is delivered by parallel workers, integrated in one place, then verified |
 | [`pr-review`](experimental/skills/pr-review/SKILL.md) | An adversarial review that trusts no claim of the author and says whether a pull request can be merged |
 
 ## Changing a rule

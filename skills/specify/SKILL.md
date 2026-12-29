@@ -1,6 +1,6 @@
 ---
 name: specify
-description: Experimental. Turn a vague request into a short contract that the user approves, before any code. Use when asked to specify, refine or scope a piece of work, or before handing work to factory.
+description: Turn a vague request into a short contract that the user approves, before any code. Use when asked to specify, refine or scope a piece of work, or before handing work to factory.
 ---
 
 # Specify

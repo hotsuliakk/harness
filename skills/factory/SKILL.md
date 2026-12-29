@@ -1,6 +1,6 @@
 ---
 name: factory
-description: Experimental. Deliver an approved contract through waves of delegated tasks, central integration and independent verification. Use only when the user asks for factory on a contract.
+description: Deliver an approved contract through waves of delegated tasks, central integration and independent verification. Use only when the user asks for factory on a contract.
 ---
 
 # Factory
@@ -23,4 +23,4 @@ Lead in the main session: plan, delegate, integrate, report. Start from an appro
 
    A question does not stop the run. Continue the tasks its answer cannot affect, and ask the open questions together.
 5. **Verify.** When every contract line is built, run the verify skill on the integrated commit against the contract, and give it the original request too. Its verdict is the result; yours is not.
-6. **Report.** Each contract line with its state and evidence. Then the tasks and waves, what ran in parallel, follow-ups and their cause, decisions made, the unbuilt list and open questions. For the trial, log wall time, worker count, tokens, repair waves, integration conflicts and the number of times the user was asked. Write null for unknown.
+6. **Report.** Each contract line with its state and evidence. Then the tasks and waves, what ran in parallel, follow-ups and their cause, decisions made, the unbuilt list and open questions. Log wall time, worker count, tokens, repair waves, integration conflicts and the number of times the user was asked. Write null for unknown.
