@@ -25,9 +25,9 @@ Lead in the main session: plan, delegate, integrate, deliver. A run covers the w
 5. **Verify.** When every contract line is built, run the verify skill on the integrated commit against the contract, and give it the original request too. Its verdict is the result; yours is not.
 6. **Deliver.** Without stopping to ask:
    - open the pull request as a draft and take it through the Ready step of verify;
-   - when a person can see the result, record a demo on the final commit, with the demo skill if it is installed, and attach it; never commit the video;
+   - only if the user asked for a video, record it on the final commit, with the demo skill if it is installed. Keep it outside the repository, where it outlives the session;
    - write the description for someone who was not here: why, what changes for the user, evidence for each contract line, how to try it, open findings and decisions to confirm;
    - mark it ready for review, and only then tell the user it is done.
 
    If the verdict is FAIL or BLOCKED, or something else stops this, finish the rest, leave the draft and say first what is missing. Where there is no remote, deliver the same locally.
-7. **Report.** The link first. Each contract line with its state and evidence. Then the tasks and waves, what ran in parallel, follow-ups and their cause, decisions made, the unbuilt list and open questions. Log wall time, worker count, tokens, repair waves, integration conflicts and the number of times the user was asked. Write null for unknown.
+7. **Report.** The link first, then the full path of the video, if there is one. Each contract line with its state and evidence. Then the tasks and waves, what ran in parallel, follow-ups and their cause, decisions made, the unbuilt list and open questions. Log wall time, worker count, tokens, repair waves, integration conflicts and the number of times the user was asked. Write null for unknown.
