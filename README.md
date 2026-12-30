@@ -104,7 +104,7 @@ Both stop mistakes, not a determined agent.
 - Python 3.9 or later for the hooks.
 - A Playwright MCP server named `playwright` for QA in a browser.
 - Remove other copies of these skills and agents from a project, or two versions compete.
-- **Codex:** copy `skills/*` to `.agents/skills/` and `codex/agents/*` to `.codex/agents/`. Hooks don't run there, and `${CLAUDE_PLUGIN_ROOT}` in `verify` must be replaced with the path of this repository.
+- **Codex:** copy `skills/*` to `.agents/skills/` and `codex/agents/*` to `.codex/agents/`. Hooks don't run there, and `${CLAUDE_PLUGIN_ROOT}` in `verify` and `audit` must be replaced with the path of this repository.
 
 </details>
 
@@ -123,7 +123,7 @@ Both stop mistakes, not a determined agent.
 
 ## Experimental
 
-A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin depends on `harness` and installs it too: `pr-review` uses its `design-guardrails`.
+A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin depends on `harness` and installs it too: `pr-review` uses its `design-guardrails`, `audit` shares its store with `retro`.
 
 ```sh
 claude plugin install harness-experimental@hotsuliakk
@@ -132,6 +132,7 @@ claude plugin install harness-experimental@hotsuliakk
 | Skill | What it tries |
 |---|---|
 | [`pr-review`](experimental/skills/pr-review/SKILL.md) | An adversarial review that trusts no claim of the author and says whether a pull request can be merged |
+| [`audit`](experimental/skills/audit/SKILL.md) | Reads a period of your sessions, reviews and CI in one project, and proposes the cheapest checks that would have caught what you had to catch. Compressed Codex sessions need `zstd` |
 | [`demo`](experimental/skills/demo/SKILL.md) | A short captioned video of a finished feature, for the people who accept it. Needs Node, Playwright and `ffmpeg` |
 
 ## Changing a rule
@@ -139,7 +140,8 @@ claude plugin install harness-experimental@hotsuliakk
 A rule must hold for an unrelated project in another language, and rest on two independent cases or one serious one. No skill grows past 700 words: to add a rule, shorten or remove another.
 
 ```sh
-git config core.hooksPath .githooks          # scan every commit for private text
+git config core.hooksPath .githooks          # scan files, messages, emails and branch names for private text
+python3 scripts/scan_private.py pr.md        # git has no hook for pull request text: write it to a file and scan it
 $EDITOR ~/.config/harness/private-terms.txt  # your own terms, never in this repository
 python3 tests/test_scripts.py
 ```
