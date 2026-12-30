@@ -11,14 +11,14 @@ Find where a person did work that a check should have done, and turn it into the
 2. **Collect.**
    - What the person typed: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/audit/scripts/sessions.py" FOLDER --since DATE`. It names each full transcript.
    - Pull request reviews, CI failures, later fix commits, reverts.
-   - The checks that exist: lint and type settings, tests, CI triggers, hooks, instruction files. Read the configuration; do not infer it.
+   - The checks that exist: lint and type settings, tests, CI triggers, hooks, instruction files. Read the configuration itself.
 
    State what you could not read.
 3. **Read it all, twice.** Read the messages themselves; a keyword search finds only what you already expect. Split a long history between subagents by period, without network access.
    - *What failed*: the person corrected the agent, found a defect after "done", repeated a rule, asked again what something means, carried text or waited. Open the transcript there: what did the agent claim, and what was true?
    - *How the person works*: questions, sequences and handoffs that come back. Which ones changed the result? Which ones only move work along?
 4. **Judge each finding.** Defect, preference or cost. Confirmed or suspected. Who found it. Count independent sessions, not messages. Give two pointers. Check the leading findings yourself against the code or transcript.
-5. **Choose the earliest control** that would have caught it, in this order: a design that makes the mistake impossible, type or lint rule, structural test, CI check, hook, scenario on the running product, independent review, instruction, only a human. First ask whether that control already exists. One that was not run, was bypassed or hides its failure needs repair, not a second one. A check's message names the fix. When the bad pattern is already common, fail only a change that adds more.
+5. **Choose the earliest control** that would have caught it, in this order: a design that makes the mistake impossible, type or lint rule, structural test, CI check, hook, scenario on the running product, independent review, instruction, only a human. First ask whether that control already exists. One that was not run, was bypassed or hides its failure needs repair. A check's message names the fix. When the bad pattern is already common, fail only a change that adds more, and propose removing the old cases: agents copy what they find.
 6. **Prove it.** In a disposable worktree, run a proposed check on the commit with the defect and on the one with the fix. It must fail on the first and pass on the second. Then run it on the current code and count what it reports. Without that proof, list it as an idea. A scenario must fail in the same way. An instruction or a skill cannot be replayed: it needs two independent cases, or one with data loss, a leak or broken shipped behavior.
 7. **Propose at most five**, best first by the human time or harm they save. Each has the evidence, the exact change, the proof, its cost and false alarms, and what would show that it failed. Prefer to remove, repair or reword what exists. Propose a new skill only for a sequence that came back in several sessions and that no present skill or built-in command covers. Name what is better left to the person.
 8. **Send each to one place.**
