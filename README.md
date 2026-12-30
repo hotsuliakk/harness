@@ -123,7 +123,7 @@ Both stop mistakes, not a determined agent.
 
 ## Experimental
 
-A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin depends on `harness` and installs it too: `pr-review` uses its `design-guardrails`, `audit` shares its store with `retro`.
+A new skill starts in [`experimental/`](experimental/skills), a separate plugin, and is tried on real work. You decide, on the evidence of the trial and `retro`, whether it moves to `skills/`, changes or goes. The experimental plugin depends on `harness` and installs it too: `pr-review` uses its `design-guardrails`, `audit` shares its store with `retro`, `backlog` hands tasks to `specify`.
 
 ```sh
 claude plugin install harness-experimental@hotsuliakk
@@ -132,6 +132,7 @@ claude plugin install harness-experimental@hotsuliakk
 | Skill | What it tries |
 |---|---|
 | [`pr-review`](experimental/skills/pr-review/SKILL.md) | An adversarial review that trusts no claim of the author and says whether a pull request can be merged |
+| [`backlog`](experimental/skills/backlog/SKILL.md) | Scattered notes, messages, issues and pull requests become a short draft of tasks and epics that you approve |
 | [`audit`](experimental/skills/audit/SKILL.md) | Reads a period of your sessions, reviews and CI in one project, and proposes the cheapest checks that would have caught what you had to catch. Compressed Codex sessions need `zstd` |
 | [`demo`](experimental/skills/demo/SKILL.md) | A short captioned video of a finished feature, for the people who accept it. Needs Node, Playwright and `ffmpeg` |
 
