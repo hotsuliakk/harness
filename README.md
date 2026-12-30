@@ -71,7 +71,7 @@ Desk staff need to see what a household already received.
 | Skill | What it does |
 |---|---|
 | [`specify`](skills/specify/SKILL.md) | A vague request becomes a one-screen contract that you approve |
-| [`factory`](skills/factory/SKILL.md) | A contract is delivered by parallel workers, integrated in one place, then verified |
+| [`factory`](skills/factory/SKILL.md) | A contract is delivered by parallel workers, integrated in one place, verified, and handed over as a finished pull request |
 | [`verify`](skills/verify/SKILL.md) | Checks by risk, independent review and QA, a verdict with evidence. Also for work that already exists |
 | [`council`](skills/council/SKILL.md) | Three independent views on a hard decision, and the cheapest test that settles it |
 | [`design-guardrails`](skills/design-guardrails/SKILL.md) | Deep modules, small interfaces, nothing the contract doesn't need |
@@ -138,7 +138,7 @@ claude plugin install harness-experimental@hotsuliakk
 
 ## Changing a rule
 
-A rule must hold for an unrelated project in another language, and rest on two independent cases or one serious one. No skill grows past 700 words: to add a rule, shorten or remove another.
+A rule must hold for an unrelated project in another language, and rest on two independent cases or one serious one. No skill grows past 900 words: to add a rule, shorten or remove another.
 
 ```sh
 git config core.hooksPath .githooks          # scan files, messages, emails and branch names for private text
