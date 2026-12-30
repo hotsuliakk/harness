@@ -19,7 +19,7 @@ Lead in the main session: plan, delegate, integrate, report. Start from an appro
    - an optional improvement goes on a list for the user, unbuilt;
    - a change to product behavior, or to a design the user approved, is a question for the user.
 
-   Corrective tasks form repair waves: at most two in a run, and renaming work does not reset the count. Stop and report when they are spent, or when the same failure returns a second time.
+   Corrective tasks form repair waves. Go on while each wave leaves fewer open failures. Stop and report when one does not, or when the same failure returns a second time; renaming work does not reset this.
 
    A question does not stop the run. Continue the tasks its answer cannot affect, and ask the open questions together.
 5. **Verify.** When every contract line is built, run the verify skill on the integrated commit against the contract, and give it the original request too. Its verdict is the result; yours is not.

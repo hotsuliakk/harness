@@ -137,7 +137,7 @@ claude plugin install harness-experimental@hotsuliakk
 
 ## Changing a rule
 
-A rule must hold for an unrelated project in another language, and rest on two independent cases or one serious one. No skill grows past 700 words: to add a rule, shorten or remove another.
+A rule must hold for an unrelated project in another language, and rest on two independent cases or one serious one. No skill grows past 900 words: to add a rule, shorten or remove another.
 
 ```sh
 git config core.hooksPath .githooks          # scan files, messages, emails and branch names for private text

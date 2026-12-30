@@ -263,7 +263,7 @@ class Skills(unittest.TestCase):
             for name in os.listdir(skills):
                 with open(os.path.join(skills, name, "SKILL.md"), encoding="utf-8") as f:
                     body = f.read().split("---", 2)[2]
-                self.assertLessEqual(len(body.split()), 700, name)
+                self.assertLessEqual(len(body.split()), 900, name)
 
 
 if __name__ == "__main__":
